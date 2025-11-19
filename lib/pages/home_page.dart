@@ -6,9 +6,14 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'my_cart_page.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   HomePage({super.key});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
 
   final List<String> image = [
@@ -16,6 +21,9 @@ class HomePage extends StatelessWidget {
     'assets/images/0c2c11d1fa1d2b9b319b79e56b4103ba53c519cc.png',
     'assets/images/acfd47978a0a8bde863f8ff5a78d08e68ed02439.png',
     'assets/images/a7f7fbfd09d31d79089c8f3739f0213e25781ae3.png',
+    'assets/images/4d3299aa4ccfc5e98a3d4c0a9986bd394dfb9633.png',
+    'assets/images/9fe94a7ec7e96dc42338a6206d143450c323a7ea.png',
+    'assets/images/798c8d625808d3b85ffac06902f054f6fbefd783.png',
   ];
 
   final List<String> name = [
@@ -23,17 +31,34 @@ class HomePage extends StatelessWidget {
     'Apple Watch - series 6',
     'Bulgari Octo Roma',
     'Casio F-91W',
+    'Siberia 800',
+    'Lycra Men’s shirt',
+    'Nike/L v Airforce 1',
   ];
 
-  final List<String> prices = ['14,990', '32,000', '1,511,100', '4,500'];
+  final List<String> prices = [
+    '14,990',
+    '32,000',
+    '1,511,100',
+    '4,500',
+    '22,000',
+    '990',
+    '6,899',
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        leading: IconButton(onPressed: () {}, icon: Icon(Icons.menu)),
+        leading: IconButton(
+          onPressed: () {
+            Scaffold.of(context).openDrawer();
+          },
+          icon: Icon(Icons.menu),
+        ),
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -53,6 +78,7 @@ class HomePage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            // HEADER
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
@@ -88,129 +114,16 @@ class HomePage extends StatelessWidget {
 
             SizedBox(height: 20),
 
+            // DISCOUNT CARDS
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   children: [
-                    Container(
-                      height: 130,
-                      width: 285,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        color: Color(0xFF1F41BB),
-                        image: DecorationImage(
-                          image: AssetImage(
-                            'assets/images/73011387fd3e88580a94baf0f35b71a592986f20.png',
-                          ),
-                          alignment: Alignment.centerRight,
-                        ),
-                      ),
-
-                      child: Column(
-                        children: [
-                          ListTile(
-                            title: Text(
-                              '20% OFF DURING THE',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
-                            subtitle: Text(
-                              'WEEKEND',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Align(
-                              alignment: Alignment.bottomLeft,
-                              child: ElevatedButton(
-                                onPressed: () {},
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.white,
-                                ),
-                                child: Text(
-                                  "Get Now",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFFF17547),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    _discountCard(),
                     SizedBox(width: 20),
-                    Container(
-                      height: 130,
-                      width: 285,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        color: Color(0xFF1F41BB),
-                        image: DecorationImage(
-                          image: AssetImage(
-                            'assets/images/73011387fd3e88580a94baf0f35b71a592986f20.png',
-                          ),
-                          alignment: Alignment.centerRight,
-                        ),
-                      ),
-
-                      child: Column(
-                        children: [
-                          ListTile(
-                            title: Text(
-                              '20% OFF DURING THE',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
-                            subtitle: Text(
-                              'WEEKEND',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Align(
-                              alignment: Alignment.bottomLeft,
-                              child: ElevatedButton(
-                                onPressed: () {},
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Color(0xFF50D63B),
-                                ),
-                                child: Text(
-                                  "Get Now",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    _discountCard2(),
                   ],
                 ),
               ),
@@ -218,6 +131,7 @@ class HomePage extends StatelessWidget {
 
             SizedBox(height: 24),
 
+            // TOP CATEGORIES TITLE
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
@@ -242,61 +156,22 @@ class HomePage extends StatelessWidget {
 
             SizedBox(height: 33),
 
+            // TOP CATEGORY SCROLLER
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    Container(
-                      height: 62,
-                      width: 64,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7.27),
-                        color: Color(0xFFF8F8F8),
-                      ),
-                      child: Icon(Icons.watch),
-                    ),
+                    _category(Icons.watch),
                     SizedBox(width: 12),
-                    Container(
-                      height: 62,
-                      width: 64,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7.27),
-                        color: Color(0xFFF8F8F8),
-                      ),
-                      child: Icon(FontAwesomeIcons.shirt),
-                    ),
+                    _category(FontAwesomeIcons.shirt),
                     SizedBox(width: 12),
-                    Container(
-                      height: 62,
-                      width: 64,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7.27),
-                        color: Color(0xFFF8F8F8),
-                      ),
-                      child: Icon(Icons.shopping_bag_rounded),
-                    ),
+                    _category(Icons.shopping_bag_rounded),
                     SizedBox(width: 12),
-                    Container(
-                      height: 62,
-                      width: 64,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7.27),
-                        color: Color(0xFFF8F8F8),
-                      ),
-                      child: Icon(FontAwesomeIcons.shoePrints),
-                    ),
+                    _category(FontAwesomeIcons.shoePrints),
                     SizedBox(width: 12),
-                    Container(
-                      height: 62,
-                      width: 64,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7.27),
-                        color: Color(0xFFF8F8F8),
-                      ),
-                      child: Icon(FontAwesomeIcons.hatCowboy),
-                    ),
+                    _category(FontAwesomeIcons.hatCowboy),
                   ],
                 ),
               ),
@@ -304,11 +179,13 @@ class HomePage extends StatelessWidget {
 
             SizedBox(height: 33),
 
+            // PRODUCT GRID
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: GridView.builder(
-                itemCount: 4,
+                itemCount: image.length,
                 shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   childAspectRatio: 174 / 225,
@@ -326,86 +203,7 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Color(0xFFF8F8F8),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Stack(
-                          children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(15),
-                                topRight: Radius.circular(15),
-                              ),
-                              child: Image.asset(
-                                image[index],
-                                width: double.infinity,
-                                height: 140,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                            Positioned(
-                              top: 8,
-                              right: 8,
-                              child: Container(
-                                height: 22,
-                                width: 22,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFF8F8F8),
-                                  borderRadius: BorderRadius.circular(11),
-                                  border: Border.all(color: Color(0xFFCFCFCF)),
-                                ),
-                                child: IconButton(
-                                  padding: EdgeInsets.zero,
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => Favourite(),
-                                      ),
-                                    );
-                                  },
-                                  icon: Icon(
-                                    Icons.favorite,
-                                    size: 12,
-                                    color: Color(0xFFCFCFCF),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        Padding(
-                          padding: const EdgeInsets.only(left: 10, bottom: 10),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Align(alignment: Alignment.bottomLeft),
-                              Text(
-                                name[index],
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              Text(
-                                prices[index],
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  child: _productCard(index),
                 ),
               ),
             ),
@@ -420,12 +218,9 @@ class HomePage extends StatelessWidget {
         selectedItemColor: Color(0xFF1F41BB),
         unselectedItemColor: Colors.black,
         onTap: (index) {
-          if (index == 0) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => HomePage()),
-            );
-          }
+          setState(() {
+            _currentIndex = index;
+          });
 
           if (index == 1) {
             Navigator.push(
@@ -435,14 +230,11 @@ class HomePage extends StatelessWidget {
           }
 
           if (index == 2) {
+            // CART DOES NOT TAKE PRODUCT FROM NAV BAR
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => MyCartPage(
-                  img: image[index],
-                  nm: name[index],
-                  prc: prices[index],
-                ),
+                builder: (context) => MyCartPage(img: '', nm: '', prc: ''),
               ),
             );
           }
@@ -454,7 +246,7 @@ class HomePage extends StatelessWidget {
             );
           }
         },
-        items: [
+        items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: ''),
           BottomNavigationBarItem(icon: Icon(Icons.favorite_border), label: ''),
           BottomNavigationBarItem(
@@ -462,6 +254,201 @@ class HomePage extends StatelessWidget {
             label: '',
           ),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: ''),
+        ],
+      ),
+    );
+  }
+
+  // ---------- WIDGETS ----------
+
+  Widget _discountCard() {
+    return Container(
+      height: 130,
+      width: 285,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        color: Color(0xFF1F41BB),
+        image: DecorationImage(
+          image: AssetImage(
+            'assets/images/73011387fd3e88580a94baf0f35b71a592986f20.png',
+          ),
+          alignment: Alignment.centerRight,
+        ),
+      ),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(
+              '20% OFF DURING THE',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+            subtitle: Text(
+              'WEEKEND',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Align(
+              alignment: Alignment.bottomLeft,
+              child: ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.white),
+                child: Text(
+                  "Get Now",
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFFF17547),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _discountCard2() {
+    return Container(
+      height: 130,
+      width: 285,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        color: Color(0xFF1F41BB),
+        image: DecorationImage(
+          image: AssetImage(
+            'assets/images/73011387fd3e88580a94baf0f35b71a592986f20.png',
+          ),
+          alignment: Alignment.centerRight,
+        ),
+      ),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(
+              '20% OFF DURING THE',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+            subtitle: Text(
+              'WEEKEND',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Align(
+              alignment: Alignment.bottomLeft,
+              child: ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color(0xFF50D63B),
+                ),
+                child: Text(
+                  "Get Now",
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _category(IconData icon) {
+    return Container(
+      height: 62,
+      width: 64,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(7.27),
+        color: Color(0xFFF8F8F8),
+      ),
+      child: Icon(icon),
+    );
+  }
+
+  Widget _productCard(int index) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xFFF8F8F8),
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(15),
+                  topRight: Radius.circular(15),
+                ),
+                child: Image.asset(
+                  image[index],
+                  width: double.infinity,
+                  height: 140,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Positioned(
+                top: 8,
+                right: 8,
+                child: Container(
+                  height: 22,
+                  width: 22,
+                  decoration: BoxDecoration(
+                    color: Color(0xFFF8F8F8),
+                    borderRadius: BorderRadius.circular(11),
+                    border: Border.all(color: Color(0xFFCFCFCF)),
+                  ),
+                  child: Icon(
+                    Icons.favorite,
+                    size: 12,
+                    color: Color(0xFFCFCFCF),
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          Padding(
+            padding: const EdgeInsets.only(left: 10, bottom: 10, top: 5),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name[index],
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+                Text(
+                  prices[index],
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

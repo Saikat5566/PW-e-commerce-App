@@ -18,7 +18,7 @@ class ShoppingPage extends StatefulWidget {
 
 class _ShoppingPageState extends State<ShoppingPage> {
   int selectIndex = 0;
-  List<String> sizes = ['35','36','37','38','39','40'];
+  List<String> sizes = ['35', '36', '37', '38', '39', '40'];
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +62,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
             child: Row(
               children: List.generate(
                 5,
-                    (index) => Icon(Icons.star, color: Color(0xFFFCBF0C)),
+                (index) => Icon(Icons.star, color: Color(0xFFFCBF0C)),
               ),
             ),
           ),
@@ -104,8 +104,15 @@ class _ShoppingPageState extends State<ShoppingPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: List.generate(
                 sizes.length,
-                    (index) => GestureDetector(
+                (index) => GestureDetector(
                   onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            MyCartPage(img: '', nm: '', prc: ''),
+                      ),
+                    );
                     setState(() {
                       selectIndex = index;
                     });
@@ -116,14 +123,18 @@ class _ShoppingPageState extends State<ShoppingPage> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(5),
                       border: Border.all(color: Color(0xFFF8F8F8)),
-                      color: selectIndex == index ? Color(0xFF1F41BB) : Colors.transparent,
+                      color: selectIndex == index
+                          ? Color(0xFF1F41BB)
+                          : Colors.transparent,
                     ),
                     child: Center(
                       child: Text(
                         sizes[index],
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
-                          color: selectIndex == index ? Colors.white : Colors.black,
+                          color: selectIndex == index
+                              ? Colors.white
+                              : Colors.black,
                         ),
                       ),
                     ),
